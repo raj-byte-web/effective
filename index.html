@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day!</title>
+<style>
+body {
+margin: 0;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+background: #87CEFA; /* Sky blue background */
+font-family: 'Arial', sans-serif;
+overflow: hidden;
+}
+h1 {
+font-size: 3em;
+color: #fff;
+text-shadow: 2px 2px 5px #0000FF;
+text-align: center;
+}
+p {
+font-size: 1.5em;
+color: #fff;
+text-align: center;
+margin: 20px;
+}
+button {
+padding: 15px 30px;
+font-size: 1.2em;
+border: none;
+border-radius: 10px;
+background: #0000FF;
+color: white;
+cursor: pointer;
+transition: 0.3s;
+}
+button:hover {
+background: #00008B;
+}
+.heart {
+position: absolute;
+width: 20px;
+height: 20px;
+background: #0000FF;
+transform: rotate(45deg);
+animation: float 5s linear infinite;
+opacity: 0.7;
+}
+.heart::before,
+.heart::after {
+content: '';
+position: absolute;
+width: 20px;
+height: 20px;
+background: #0000FF;
+border-radius: 50%;
+}
+.heart::before {
+top: -10px;
+left: 0;
+}
+.heart::after {
+left: 10px;
+top: 0;
+}
+@keyframes float {
+0% { transform: translateY(0) rotate(45deg); }
+100% { transform: translateY(-1000px) rotate(45deg); }
+}
+</style>
+</head>
+<body>
+
+<h1>Happy Valentine's Day!</h1>
+<p>You make my days brighter 😊</p>
+<button onclick="showSurprise()">Click here for a surprise</button>
+
+<script>
+function showSurprise() {
+alert("You are amazing and I’m so lucky to know you ❤️");
+}
+
+// Create falling hearts
+setInterval(() => {
+const heart = document.createElement('div');
+heart.classList.add('heart');
+heart.style.left = Math.random() * window.innerWidth + 'px';
+heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+document.body.appendChild(heart);
+setTimeout(() => heart.remove(), 7000);
+}, 300);
+</script>
+
+</body>
+</html>
